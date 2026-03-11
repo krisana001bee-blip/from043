@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>สมัครเรียน วิทยาลัยเทคนิคมหาสารคาม</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+<!-- Logo -->
+
+<div class="text-center">
+
+<img src="images (1).jpg" width="120">
+
+<h3 class="mt-2">วิทยาลัยเทคนิคมหาสารคาม</h3>
+<p>ระบบสมัครเรียนออนไลน์</p>
+
+</div>
+
+<hr>
+
+<h4 class="text-center mb-4">ฟอร์มสมัครเรียน</h4>
+
+<form id="form">
+
+<div class="mb-3">
+<label>คำนำหน้า</label>
+<select class="form-select" id="prefix">
+<option>นาย</option>
+<option>นาง</option>
+<option>นางสาว</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label>ชื่อ-นามสกุล</label>
+<input type="text" class="form-control" id="fullname" required>
+</div>
+
+<div class="mb-3">
+<label>ชื่อเล่น</label>
+<input type="text" class="form-control" id="nickname">
+</div>
+
+<div class="mb-3">
+<label>เบอร์ติดต่อ</label>
+<input type="tel" class="form-control" id="phone">
+</div>
+
+<div class="mb-3">
+<label>ที่อยู่</label>
+<textarea class="form-control" id="address"></textarea>
+</div>
+
+<div class="mb-3">
+<label>โรงเรียนเดิม</label>
+<input type="text" class="form-control" id="school">
+</div>
+
+<div class="mb-3">
+<label>ระดับที่สมัคร</label>
+<select class="form-select" id="level">
+<option>ปวช.</option>
+<option>ปวส.</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label>สาขาที่สมัคร</label>
+<select class="form-select" id="major">
+<option>เทคโนโลยีคอมพิวเตอร์</option>
+<option>ช่างยนต์</option>
+<option>ไฟฟ้ากำลัง</option>
+<option>อิเล็กทรอนิกส์</option>
+</select>
+</div>
+
+<button type="submit" class="btn btn-primary w-100">
+บันทึกข้อมูล
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("form").addEventListener("submit",function(e){
+
+e.preventDefault()
+
+let student={
+prefix:document.getElementById("prefix").value,
+fullname:document.getElementById("fullname").value,
+nickname:document.getElementById("nickname").value,
+phone:document.getElementById("phone").value,
+address:document.getElementById("address").value,
+school:document.getElementById("school").value,
+level:document.getElementById("level").value,
+major:document.getElementById("major").value
+}
+
+localStorage.setItem("student",JSON.stringify(student))
+
+window.location.href="save.html"
+
+})
+
+</script>
+
+</body>
+</html>
